@@ -298,6 +298,22 @@ blockquote .attr{font-style:normal;font-weight:700;color:var(--orange-d);white-s
   .fb-joke{max-width:100%;border-radius:20px;padding:14px 18px;font-size:16px;margin-top:16px!important}
   .philosophy{top:14px;left:18px;font-size:15px;padding-bottom:8px}
 }
+/* Trình chiếu toàn màn hình (phím F / F11): vùng ngoài khung slide 16:9 là đen
+   như PowerPoint; màn hình đúng 16:9 thì slide lấp đầy, không còn viền.
+   Chỉ đổi nền ngoài slide + bỏ đệm ngoài của slide, không đổi nội dung/bố cục trong. */
+html:fullscreen,html:fullscreen body,html:fullscreen #stage{background:#000}
+html:fullscreen::backdrop{background:#000}
+html:fullscreen .slide{padding:0}
+html:fullscreen .card{border:0;border-radius:0;box-shadow:none;background-color:#fff}
+html:-webkit-full-screen,html:-webkit-full-screen body,html:-webkit-full-screen #stage{background:#000}
+html:-webkit-full-screen::backdrop{background:#000}
+html:-webkit-full-screen .slide{padding:0}
+html:-webkit-full-screen .card{border:0;border-radius:0;box-shadow:none;background-color:#fff}
+@media (display-mode:fullscreen){
+  html,body,#stage{background:#000}
+  .slide{padding:0}
+  .card{border:0;border-radius:0;box-shadow:none;background-color:#fff}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -350,6 +366,7 @@ blockquote .attr{font-style:normal;font-weight:700;color:var(--orange-d);white-s
         <ul class="lead-list blk">
           <li><span><strong>Kinh tế quyết định</strong> quốc phòng, an ninh.</span></li>
           <li><span><strong>Quốc phòng, an ninh tác động trở lại</strong> kinh tế.</span></li>
+          <li><span class="concl">&rarr; Kết hợp là tất yếu khách quan.</span></li>
         </ul>
         <div class="diagram blk" role="img" aria-label="Sơ đồ 1: quan hệ hai chiều giữa kinh tế và quốc phòng, an ninh">
           <div class="dbox cobalt">Kinh tế</div>
@@ -437,7 +454,7 @@ blockquote .attr{font-style:normal;font-weight:700;color:var(--orange-d);white-s
     <h2>Cơ sở thực tiễn: truyền thống dân tộc</h2>
     <div class="content">
       <div class="cards4 blk">
-        <div class="tcard hero"><p>Dựng nước đi đôi với giữ nước.</p></div>
+        <div class="tcard"><p><span class="q">Dựng nước đi đôi với giữ nước.</span> (Hồ Chí Minh)</p></div>
         <div class="tcard"><p><span class="q">&ldquo;Ngụ binh ư nông&rdquo;</span>, <span class="q">&ldquo;động vi binh, tĩnh vi dân&rdquo;</span>.</p></div>
         <div class="tcard"><p><span class="q">&ldquo;Nước lấy dân làm gốc.&rdquo;</span> <span class="q">&ldquo;Dân giàu, nước mạnh.&rdquo;</span></p></div>
         <div class="tcard"><p><span class="q">&ldquo;Khoan thư sức dân&rdquo;</span> (Trần Hưng Đạo), <span class="q">&ldquo;phú quốc binh cường&rdquo;</span>.</p></div>
