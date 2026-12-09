@@ -58,18 +58,18 @@ body.cine-skip h2::after,body.cine-skip .card::after{animation:none!important}
 .ghost{position:absolute;right:.6cqw;bottom:-2.2cqw;z-index:0;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-weight:800;font-size:13.5cqw;line-height:1;letter-spacing:-.04em;color:rgba(0,71,171,.05);pointer-events:none;user-select:none}
 /* Trống đồng Đông Sơn mờ ảo kiểu liquid glass ở nền sau mọi slide: mặt trống
    SVG (sao nhiều cánh, vòng đồng tâm, hoa văn hình học) tông đồng/vàng nhạt,
-   độ mờ thấp, chìm dưới nội dung (z-index 0, chữ/ảnh z-index 1 trở lên) nên
-   không đè lên chữ hay ảnh; ánh sáng mềm cố định phía trên mặt trống tạo cảm
-   giác kính mờ. Trống xoay rất chậm (260s/vòng) và phát sáng/trôi nhẹ theo
-   nhịp chậm; giảm chuyển động thì đứng yên tĩnh mờ (xem media query cuối). */
+   mờ hơn trước (opacity .36) nhưng không bị khuất: trống nằm trọn trong thẻ
+   (không bị cắt trên/dưới) và ở lớp trên các ô nội dung/ảnh (z-index 2, dưới
+   logo/khẩu hiệu/số trang/link z-index 3) nên luôn lộ ra, chữ vẫn dễ đọc vì
+   trống rất nhạt. Trống đứng yên, không xoay không trôi; cứ 3 giây một vệt
+   sáng vàng nhạt lướt qua mặt trống rồi nghỉ. Giảm chuyển động thì vệt sáng
+   tắt, trống tĩnh mờ (xem media query cuối). */
 .drum-defs{position:absolute;width:0;height:0;overflow:hidden}
-.drum-bg{position:absolute;z-index:0;left:calc(54% - 30cqw);top:50%;width:60cqw;height:60cqw;margin-top:-30cqw;pointer-events:none;user-select:none;animation:drumDrift 18s ease-in-out infinite alternate}
-.drum-bg::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.13),rgba(217,164,65,.05) 55%,transparent 72%);pointer-events:none}
-.drum-bg::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 55% 38% at 34% 26%,rgba(255,255,255,.5),transparent 70%);pointer-events:none}
-.drum-svg{display:block;width:100%;height:100%;animation:drumSpin 260s linear infinite}
-@keyframes drumSpin{to{transform:rotate(360deg)}}
-@keyframes drumDrift{from{transform:translate3d(0,-.55cqw,0);opacity:.82}to{transform:translate3d(0,.55cqw,0);opacity:1}}
-@media (max-aspect-ratio:1/1){.drum-bg{left:calc(50% - 60cqw);top:16cqw;width:120cqw;height:120cqw;margin-top:0}}
+.card>.drum-bg{position:absolute;z-index:2;left:50%;top:50%;width:min(47cqw,84cqh);height:min(47cqw,84cqh);transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;pointer-events:none;user-select:none}
+.drum-bg::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.06),rgba(217,164,65,.02) 55%,transparent 72%);pointer-events:none}
+.drum-bg::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 40%,rgba(232,197,110,.2) 47%,rgba(255,255,255,.38) 50%,rgba(232,197,110,.2) 53%,transparent 60%);background-size:260% 100%;background-position:130% 0;pointer-events:none;animation:drumSheen 3s ease-in-out infinite}
+.drum-svg{display:block;width:100%;height:100%;opacity:.36}
+@keyframes drumSheen{0%{background-position:130% 0}38%,100%{background-position:-30% 0}}
 .snum{position:absolute;right:1.7cqw;bottom:.85cqw;z-index:3;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-size:.95cqw;font-weight:800;letter-spacing:.16em;color:var(--cobalt);background:rgba(255,255,255,.85);border:1px solid rgba(0,71,171,.2);border-radius:99px;padding:.34cqw .85cqw;pointer-events:none}
 .snum i{font-style:normal;color:var(--orange)}
 /* dòng địa chỉ trường ở góc trái dưới mọi slide: chỉ hiển thị, không bấm được
@@ -585,7 +585,7 @@ html:-webkit-full-screen .card{border:0;border-radius:0;box-shadow:none;backgrou
   .s4 .bottom{margin-top:1.2cqw}
 }
 @media (prefers-reduced-motion:reduce){
-  .brand,.brand img,.kind-cover .brand-halo,.kind-cover .brand-shine,.philosophy,.site-url,.drum-bg,.drum-svg{animation:none!important}
+  .brand,.brand img,.kind-cover .brand-halo,.kind-cover .brand-shine,.philosophy,.site-url,.drum-bg,.drum-bg::after,.drum-svg{animation:none!important}
   .slide{transform:none!important;transition:opacity .25s linear,visibility 0s linear .25s}
   .slide.active{transition:opacity .25s linear,visibility 0s;transition-delay:0s,0s}
   .slide.cine-in .cine-title,.slide.cine-in .cine-item,.slide.cine-in .kicker-bar span,.slide.cine-in h2::after,.slide.cine-in .card::after{animation:none!important}
