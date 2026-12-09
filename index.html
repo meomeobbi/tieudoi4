@@ -139,16 +139,21 @@ blockquote .attr{font-style:normal;font-weight:700;color:var(--orange-d);white-s
 .dconcl{margin-top:2cqw;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-weight:800;font-size:calc(1.75cqw*var(--fit));color:var(--cobalt);background:linear-gradient(90deg,rgba(0,71,171,.1),rgba(249,115,22,.14));border:1px solid rgba(0,71,171,.18);border-radius:99px;padding:.95cqw 2.3cqw;text-align:center;box-shadow:0 .6cqw 1.6cqw rgba(0,71,171,.08)}
 .answer-bar{margin-bottom:1.6cqw!important;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-weight:800;font-size:calc(1.85cqw*var(--fit));line-height:1.35;color:var(--orange-d);background:linear-gradient(90deg,rgba(249,115,22,.14),rgba(0,71,171,.09));border:1px solid rgba(249,115,22,.3);border-radius:1.25cqw;padding:1.15cqw 2cqw;text-align:center;box-shadow:0 .6cqw 1.6cqw rgba(249,115,22,.1)}
 /* slide 2: hai ảnh xếp dọc ở cột trái, không khung, không chú thích — chỉ
-   giữ đúng hai ảnh, hiện đầy đủ (object-fit:contain, không cắt méo) và
-   chiếm hết chiều cao cột trái trừ dòng kết luận ở cuối. Khoảng cách dọc
-   của slide thu gọn đều (.7cqw) để dồn thêm chiều cao cho ảnh; cột trái
-   hẹp lại một chút cho vừa bề ngang ảnh, sơ đồ bên phải rộng ra tương ứng. */
+   giữ đúng hai ảnh. Cả hai dùng chung một khung 3:2 nên hiển thị đúng
+   cùng chiều rộng và cùng chiều cao, thẳng hàng ở giữa cột trái; ảnh phủ
+   kín khung bằng object-fit:cover căn giữa (không méo, chỉ cắt nhẹ phần
+   thừa ở mép: ảnh khu công nghiệp 4:3 cắt hai bên, ảnh diễu binh ~14:9
+   cắt trên/dưới một chút). Mỗi .s2fig là một container để bề ngang ảnh
+   tính theo đúng ô của nó (min(100cqw,150cqh)): vừa hết chiều cao ô mà
+   không bao giờ tràn bề ngang cột, kể cả khi full màn hình lệch tỉ lệ.
+   Khoảng cách dọc của slide thu gọn đều (.7cqw) để dồn thêm chiều cao
+   cho ảnh; cột trái hẹp lại một chút, sơ đồ bên phải rộng ra tương ứng. */
 .s2 h2{margin-bottom:.7cqw;padding-bottom:.85cqw}
 .s2 .answer-bar{margin-bottom:.7cqw!important;padding-top:.6cqw;padding-bottom:.6cqw}
 .s2 .split{grid-template-columns:.8fr 1.2fr}
 .s2figs{display:flex;flex-direction:column;gap:.7cqw;height:100%;min-height:0}
-.s2fig{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center}
-.s2fig img{display:block;width:100%;height:100%;object-fit:contain}
+.s2fig{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size}
+.s2fig img{display:block;width:min(100cqw,150cqh);aspect-ratio:3/2;height:auto;object-fit:cover;object-position:center}
 .s2concl{flex:none;margin:0!important;text-align:center;font-weight:800;font-size:calc(1.5cqw*var(--fit));line-height:1.35;color:var(--cobalt);background:linear-gradient(90deg,rgba(0,71,171,.1),rgba(249,115,22,.14));border:1px solid rgba(0,71,171,.18);border-radius:1.15cqw;padding:.5cqw 1.4cqw;box-shadow:0 .6cqw 1.6cqw rgba(0,71,171,.08)}
 /* sơ đồ 2: bốn phương diện */
 .nodes{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw 1.3cqw;width:100%}
@@ -287,7 +292,7 @@ blockquote .attr{font-style:normal;font-weight:700;color:var(--orange-d);white-s
   .s2 h2{margin-bottom:22px}
   .s2 .answer-bar{margin-bottom:18px!important;padding-top:14px;padding-bottom:14px}
   .s2figs{height:auto;gap:14px}
-  .s2fig{flex:none}
+  .s2fig{flex:none;container-type:normal}
   .s2fig img{width:100%;height:auto;border-radius:14px}
   .s2concl{font-size:17px;padding:13px 16px;border-radius:16px}
   .node{font-size:17px;padding:26px 10px 22px}
