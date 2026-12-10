@@ -695,10 +695,9 @@ html:-webkit-full-screen .card{border:0;border-radius:0;box-shadow:none}
 .mt-step.mt-in .mt-opt:nth-child(3){animation-delay:.18s}
 .mt-step.mt-in .mt-opt:nth-child(4){animation-delay:.27s}
 @keyframes mtCardIn{from{opacity:0;transform:translateY(1.5cqw)}to{opacity:1;transform:none}}
+/* Huy hiệu chữ cái A/B/C/D: cả bốn cùng một màu cam, chữ trắng — giữ nguyên cam cả khi chọn/chốt (đúng/sai thể hiện ở viền thẻ và dấu tick/X). */
 .mt-letter{flex:none;display:grid;place-items:center;width:3.1cqw;height:3.1cqw;border-radius:50%;color:#fff;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-weight:800;font-size:calc(1.55cqw*var(--fit));line-height:1;background:linear-gradient(135deg,var(--orange),#FB923C);box-shadow:0 .45cqw 1.1cqw rgba(249,115,22,.4);border:.16cqw solid #fff}
-.mt-opt:nth-child(even) .mt-letter{background:linear-gradient(135deg,var(--cobalt-l),var(--cobalt));box-shadow:0 .45cqw 1.1cqw rgba(0,71,171,.38)}
 .mt-opt.sel{transform:translateY(-.38cqw) scale(1.018);border-color:var(--orange);box-shadow:0 1.3cqw 3cqw rgba(194,65,12,.3),0 0 0 .28cqw rgba(249,115,22,.35)}
-.mt-opt:nth-child(even).sel{border-color:var(--cobalt-l);box-shadow:0 1.3cqw 3cqw rgba(0,71,171,.3),0 0 0 .28cqw rgba(11,107,214,.32)}
 .mt-opt.dim{opacity:.38;transform:scale(.975)}
 /* Chốt đáp án — ĐÚNG: thẻ phóng to hẳn, viền xanh lá phát sáng mạnh, hai vòng
    sáng lan tỏa, tick lớn vẽ nét, rồi nhịp đập sáng nhẹ. Chỉ lớp trang trí
@@ -709,7 +708,6 @@ html:-webkit-full-screen .card{border:0;border-radius:0;box-shadow:none}
 .mt-opt.correct::before,.mt-opt.correct::after{content:"";position:absolute;inset:-.3cqw;border:.3cqw solid rgba(34,197,94,.85);border-radius:1.6cqw;opacity:0;pointer-events:none;animation:mtRing 1.15s cubic-bezier(.2,.7,.3,1) both}
 .mt-opt.correct::after{animation-delay:.28s;border-color:rgba(74,222,128,.7)}
 @keyframes mtRing{0%{opacity:.95;transform:scale(.995)}100%{opacity:0;transform:scale(1.09,1.22)}}
-.mt-opt.correct .mt-letter{background:linear-gradient(135deg,#22C55E,var(--green));box-shadow:0 .5cqw 1.4cqw rgba(21,128,61,.6),0 0 0 .3cqw rgba(34,197,94,.4)}
 /* Thẻ đúng hiện ra khi chốt SAI (hoặc chưa chọn): chỉ viền xanh + dấu tick,
    không phóng to, không vòng sáng lan tỏa, không nhịp đập chúc mừng. */
 .mt-opt.correct.quiet{--mt-scale:1;transform:none;animation:none;box-shadow:0 .7cqw 1.8cqw rgba(21,128,61,.22),0 0 0 .18cqw rgba(22,163,74,.45)}
@@ -723,7 +721,6 @@ html:-webkit-full-screen .card{border:0;border-radius:0;box-shadow:none}
 @keyframes mtWrongFlash{0%{box-shadow:0 1.6cqw 4cqw rgba(185,28,28,.6),0 0 0 .5cqw rgba(220,38,38,.85),0 0 4.4cqw rgba(239,68,68,.9),inset 0 0 0 .16cqw rgba(220,38,38,.85)}28%{box-shadow:0 1.2cqw 3cqw rgba(185,28,28,.35),0 0 0 .24cqw rgba(220,38,38,.45),0 0 1.8cqw rgba(239,68,68,.4),inset 0 0 0 .16cqw rgba(220,38,38,.55)}52%{box-shadow:0 1.5cqw 3.6cqw rgba(185,28,28,.52),0 0 0 .4cqw rgba(220,38,38,.72),0 0 3.6cqw rgba(239,68,68,.75),inset 0 0 0 .16cqw rgba(220,38,38,.75)}100%{box-shadow:0 1.1cqw 2.8cqw rgba(185,28,28,.34),0 0 0 .26cqw rgba(220,38,38,.48),0 0 1.6cqw rgba(239,68,68,.32),inset 0 0 0 .16cqw rgba(220,38,38,.55)}}
 .mt-opt.wrong::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(90% 130% at 50% 0%,rgba(239,68,68,.38),rgba(239,68,68,0) 68%);opacity:0;pointer-events:none;animation:mtWrongWash 1.5s ease-out both}
 @keyframes mtWrongWash{0%{opacity:1}30%{opacity:.35}55%{opacity:.8}100%{opacity:0}}
-.mt-opt.wrong .mt-letter{background:linear-gradient(135deg,#EF4444,var(--red));box-shadow:0 .5cqw 1.3cqw rgba(185,28,28,.55),0 0 0 .28cqw rgba(239,68,68,.38)}
 /* Huy hiệu tick / X lớn ở góc thẻ, nét vẽ chạy dần */
 .mt-check{position:absolute;top:-1.3cqw;right:-.95cqw;display:none;place-items:center;width:3.45cqw;height:3.45cqw;border-radius:50%;background:linear-gradient(145deg,#22C55E,var(--green));border:.22cqw solid #fff;box-shadow:0 .7cqw 1.8cqw rgba(21,128,61,.6),0 0 0 .38cqw rgba(34,197,94,.42),0 0 2.2cqw rgba(34,197,94,.65);z-index:3;pointer-events:none}
 .mt-check svg{width:76%;height:76%;display:block}
@@ -750,7 +747,6 @@ html:-webkit-full-screen .card{border:0;border-radius:0;box-shadow:none}
 .mt-step.mt-in .mt-row:nth-child(5){animation-delay:.32s}
 .mt-row-q{flex:none;width:8.2cqw;font-family:"Plus Jakarta Sans","Be Vietnam Pro",sans-serif;font-weight:800;font-size:calc(1.5cqw*var(--fit));color:var(--cobalt)}
 .mt-row .mt-letter{width:2.7cqw;height:2.7cqw;font-size:calc(1.35cqw*var(--fit))}
-.mt-row:nth-child(even) .mt-letter{background:linear-gradient(135deg,var(--cobalt-l),var(--cobalt));box-shadow:0 .45cqw 1.1cqw rgba(0,71,171,.38)}
 .mt-row-text{font-size:calc(1.58cqw*var(--fit));line-height:1.4;font-weight:600}
 .mt-rows.has-hl .mt-row{opacity:.45}
 .mt-rows.has-hl .mt-row.hl{opacity:1;transform:scale(1.022);border-color:var(--orange);box-shadow:0 1.2cqw 2.8cqw rgba(194,65,12,.28),0 0 0 .26cqw rgba(249,115,22,.32)}
